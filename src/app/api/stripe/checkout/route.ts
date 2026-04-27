@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy', { apiVersion: '2026-04-22.dahlia' as any });
-
 export async function POST(req: NextRequest) {
   try {
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy', { apiVersion: '2026-04-22.dahlia' as any });
     const { plan, userId } = await req.json();
     const priceId = plan === 'yearly'
       ? process.env.STRIPE_YEARLY_PRICE_ID!
